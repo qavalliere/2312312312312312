@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Список користувачів</title>
+</head>
+<body>
+    <h2>Користувачі за іменем</h2>
+    <ul id="users"></ul>
+    <h2>Користувачі з Gwenborough</h2>
+    <ul id="filtered"></ul>
+    <p id="error"></p>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
+api.js
+export async function getUsers() {
+    const url = 'https://jsonplaceholder.typicode.com/users';
+    let response;
+    try {
+        response = await fetch(url);
+    } catch {
+        throw new Error('Помилка мережі');
+    }
+    if (!response.ok) {
+        throw new Error(`Помилка HTTP: ${response.status}`);
+    }
+    try {
+        const users = await response.json();
+        if (!Array.isArray(users)) throw new Error();
+        return users;
+    } catch {
+        throw new Error('Невалідний JSON');
+    }
+}
