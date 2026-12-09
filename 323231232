@@ -1,0 +1,34 @@
+export function filterByCity(users, city) {
+    return users.filter(user =>
+        user.address.city.toLowerCase() === city.toLowerCase());
+}
+
+export function sortByName(users) {
+    return [...users].sort((a, b) => a.name.localeCompare(b.name));
+}
+main.js
+import { getUsers } from './api.js';
+import { filterByCity, sortByName } from './utils.js';
+
+function showUsers(id, users) {
+    const list = document.getElementById(id);
+    users.forEach(user => {
+        const li = document.createElement('li');
+        li.textContent = `${user.name} (${user.address.city})`;
+        list.appendChild(li);
+    });
+}
+
+async function main() {
+    try {
+        const users = sortByName(await getUsers());
+        showUsers('users', users);
+        showUsers('filtered', filterByCity(users, 'Gwenborough'));
+    } catch (error) {
+        document.getElementById('error').textContent = error.message;
+        console.error(error.message);
+    }
+}
+main();
+
+ 
