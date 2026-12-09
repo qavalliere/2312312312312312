@@ -1,0 +1,19 @@
+export async function getUsers() {
+    const url = 'https://jsonplaceholder.typicode.com/users';
+    let response;
+    try {
+        response = await fetch(url);
+    } catch {
+        throw new Error('Помилка мережі');
+    }
+    if (!response.ok) {
+        throw new Error(`Помилка HTTP: ${response.status}`);
+    }
+    try {
+        const users = await response.json();
+        if (!Array.isArray(users)) throw new Error();
+        return users;
+    } catch {
+        throw new Error('Невалідний JSON');
+    }
+}
